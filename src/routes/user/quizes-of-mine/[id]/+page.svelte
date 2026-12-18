@@ -37,9 +37,9 @@
                 </div>
             </div>
         {#each question.alternatives as alternative}
-            {@const alternative_form = updateAlternative.for(alternative.id)}
-            {@const toggle_correct = toggleCorrectAlternative.for(alternative.id)}
-            {@const alternative_delete = removeAlternative.for(alternative.id)}
+            {const alternative_form = updateAlternative.for(alternative.id)}
+            {const toggle_correct = toggleCorrectAlternative.for(alternative.id)}
+            {const alternative_delete = removeAlternative.for(alternative.id)}
             <div class="alternative">
                 {#if !editing_alternative || edited_alternative !== alternative.id}
                     <h3>{alternative.text}</h3>
@@ -55,6 +55,7 @@
                     </form>
                     <form {...toggle_correct}>
                         <input {...toggle_correct.fields.value.as("hidden", !alternative.correct)}>
+                        <input {...toggle_correct.fields.id.as("hidden", alternative.id)}>
                         <button>
                             {#if alternative.correct}
                                 Set to wrong
