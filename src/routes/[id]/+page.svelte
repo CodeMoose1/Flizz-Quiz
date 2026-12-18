@@ -1,6 +1,6 @@
 <script lang="ts">
     import { page } from "$app/state";
-    import { Answer, playQuiz } from "./remote";
+    import { playQuiz } from "./remote";
     const id = page.params.id
     const quiz = await playQuiz(id)
     let answered = $state(false)
