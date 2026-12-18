@@ -1,0 +1,42 @@
+// use prisma-8
+
+model User {
+  id        String                @id @onCreate(uuid())
+  username  String                @unique
+  passwordHash String             @unique
+  quizes   Quiz[]
+  sessions  Session[]
+}
+
+model Session {
+  id           String   @id @onCreate(uuid())
+  tokenHash    String
+  userid       String
+  user         User     @relation(fields: [userid], references: [id], onDelete: Cascade)
+  expiresAt    DateTime
+}
+
+model Quiz {
+  id           String    @id @onCreate(uuid())
+  questions    Question[]
+  name         String
+  userid       String
+  user         User      @relation(fields: [userid], references: [id], onDelete: Cascade)
+  published    Bool      @default(false)
+}
+
+model Question {
+  id           Int    @id @default(autoincrement())
+  quizid       String
+  quiz         Quiz  @relation(fields: [quizid], references: [id], onDelete: Cascade)
+  alternatives Alternative[]
+  text         String
+}
+
+model Alternative {
+  id           Int    @id @default(autoincrement())
+  questionid   Int   
+  question     Question @relation(fields: [questionid], references: [id], onDelete: Cascade)
+  text         String
+  correct      Bool   @default(false)
+}
