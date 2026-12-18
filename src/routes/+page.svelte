@@ -14,10 +14,7 @@
             {quiz.user?.username}
         </div>
         <a class="title" href="/play/{quiz.id}">{quiz.name}</a>
-        <div class="votes">
-            <button>^</button>
-            <button>v</button>
-        </div>
+        
     </div>
 {/each}
 
