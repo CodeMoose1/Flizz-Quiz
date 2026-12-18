@@ -3,6 +3,9 @@ import * as v from 'valibot'
 import { db } from '../prisma/db'
 import { error, redirect } from '@sveltejs/kit'
 import { getUser } from '#lib/server/auth.ts'
+import { EventEmitter, on } from "node:events";
+const emitter = new EventEmitter();
+emitter.setMaxListeners(0);
 
 async function checkLogin(){
     const user = await getUser()
@@ -10,9 +13,16 @@ async function checkLogin(){
     return user
 }
 
-export const getQuizes = query(async ()=>{
-    const quizes = await db.orm.public.Quiz.where({ published: true }).include("user", (user)=>user.select("username")).select("id", "name").all() ?? []
-    return quizes
+export const getQuizes = query.live(async function*(){
+    yield await db.orm.public.Quiz.where({ published: true }).include("user", (user)=>user.select("username", "avatarUrl")).select("id", "name").all() ?? []
+    
+    for await (const _ of on(emitter, "new_quiz")) {
+        
+        const quizes = await db.orm.public.Quiz.where({ published: true }).include("user", (user)=>user.select("username", "avatarUrl")).select("id", "name").all() ?? []
+        yield quizes
+
+    }
+
 })
 
 export const getMyQuizes = query(async ()=>{
@@ -25,7 +35,7 @@ export const createQuiz = form(v.object({
 }), async ({ name })=>{
     const user = await checkLogin()
     let quiz = await db.orm.public.Quiz.create({name, userid: user.id })
-    redirect(303, "/quizes-of-mine/"+quiz.id)
+    redirect(303, "/user/quizes-of-mine/"+quiz.id)
 })
 
 export const changePublished = form(v.object({
@@ -35,4 +45,7 @@ export const changePublished = form(v.object({
     await checkLogin()
     if (publish === undefined) return
     await db.orm.public.Quiz.where({ id }).update({ published: publish })
+    
+    emitter.emit("new_quiz")
+    
 })

@@ -11,9 +11,8 @@
     let editing_alternative = $state(false)
 
 </script>
-    <button onclick={()=>{console.log(quiz); getQuiz(id).refresh()}}>button of doom</button>
-
     <h1>{quiz.name}</h1>
+    <a href="/play/{quiz.id}">Play quiz</a>
 
     {#each quiz.questions as question, i}
         {@const question_form = updateQuestion.for(question.id)}
@@ -77,7 +76,7 @@
         </div>
     {/each}
     <form {...createQuestion}>
-        <input {...createQuestion.fields.text.as("text")} placeholder="New question">
+        <input {...createQuestion.fields.text.as("text")} placeholder="New question" data-testid="questionname">
         <input {...createQuestion.fields.quizid.as("hidden", id)}>
         <button>Add Question</button>
     </form>

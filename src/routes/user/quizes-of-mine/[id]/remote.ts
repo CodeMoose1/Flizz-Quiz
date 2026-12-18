@@ -3,7 +3,7 @@ import { form, query } from '$app/server';
 import { error, redirect } from '@sveltejs/kit'
 import { getUser } from '#lib/server/auth.ts'
 import * as v from 'valibot';
-import { db } from '../../../prisma/db';
+import { db } from '../../../../prisma/db';
 
 
 export const getQuiz = query(v.string(), async (id)=>{

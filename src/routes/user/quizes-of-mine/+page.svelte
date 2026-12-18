@@ -1,12 +1,12 @@
 <script lang="ts">
-    import { changePublished, createQuiz, getMyQuizes } from "../remote";
+    import { changePublished, createQuiz, getMyQuizes } from "../../remote";
 
 
 </script>
 
 {#each await getMyQuizes() as quiz}
     {@const publish = changePublished.for(quiz.id)}
-    <a href="/quizes-of-mine/{quiz.id}">{quiz.name}</a>
+    <a href="/user/quizes-of-mine/{quiz.id}">{quiz.name}</a>
     
     <form {...publish}>
         <input {...publish.fields.publish.as("hidden", !quiz.published)}>
@@ -15,6 +15,6 @@
 {/each}
 
 <form {...createQuiz}>
-    <input {...createQuiz.fields.name.as("text")} placeholder="Quiz name">
+    <input {...createQuiz.fields.name.as("text")} placeholder="Quiz name" data-testid="quizname">
     <button>Create Quiz</button>
 </form>

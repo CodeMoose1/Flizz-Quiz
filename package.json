@@ -32,7 +32,9 @@
   "dependencies": {
     "@prisma/orm-postgres": "^8.0.0-rc.23",
     "@sveltejs/adapter-node": "^6.0.7",
+    "cloudinary": "^2.12.0",
     "dotenv": "^18.0.10",
+    "sharp": "^0.35.6",
     "valibot": "^1.5.0"
   }
 }

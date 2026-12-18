@@ -1,19 +1,19 @@
 <script lang="ts">
     import { getQuizes } from "./remote";
 
-
 </script>
 
 <h1>FlizzQuiz</h1>
 
-<a href="/quizes-of-mine">My Quizes</a>
+<a href="/user/quizes-of-mine">My Quizes</a>
+<a href="/user">User settings</a>
 {#each await getQuizes() as quiz}
     <div class="quiz">
         <div class="profile">
-            <img src="" alt="{quiz.user?.username}'s profile picture">
+            <img src={quiz.user?.avatarUrl} alt="{quiz.user?.username}'s profile picture" width="48" height="48">
             {quiz.user?.username}
         </div>
-        <a class="title" href="/{quiz.id}">{quiz.name}</a>
+        <a class="title" href="/play/{quiz.id}">{quiz.name}</a>
         <div class="votes">
             <button>^</button>
             <button>v</button>

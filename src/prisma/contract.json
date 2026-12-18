@@ -326,6 +326,13 @@
           },
           "User": {
             "fields": {
+              "avatarUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -382,6 +389,9 @@
             },
             "storage": {
               "fields": {
+                "avatarUrl": {
+                  "column": "avatarUrl"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -669,6 +679,11 @@
             },
             "User": {
               "columns": {
+                "avatarUrl": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -711,7 +726,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "49598b54a5f37542f6853b084ed365354ae3eefc0663a82a582e5f2eadefe49a"
+    "storageHash": "71420bd468d6b2ea512f139e473acb5beb3b02a7f23145be7527dc1a5be9a141"
   },
   "execution": {
     "executionHash": "f048b52e1aa6db52346d636235a132a2519cdfc99fe12927e762736f68764511",
